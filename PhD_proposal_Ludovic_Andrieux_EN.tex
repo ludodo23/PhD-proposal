@@ -1,241 +1,198 @@
-\documentclass[12pt]{article}
-\usepackage[a4paper,margin=2.5cm]{geometry}
-\usepackage[english]{babel}
+\documentclass[11pt,a4paper]{article}
+
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{csquotes}
-\usepackage[colorlinks=true, linkcolor=black, citecolor=black, urlcolor=blue]{hyperref}
-\usepackage[acronym]{glossaries}
-\usepackage[most]{tcolorbox}
-\usepackage{tabularx}
+\usepackage[english]{babel}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{hyperref}
 
-\makeglossaries
+\geometry{margin=2.5cm}
+\setlist[itemize]{leftmargin=1.5em}
+\setlist[enumerate]{leftmargin=1.8em}
 
-\newacronym{cfd}{CFD}{Computational Fluid Dynamics}
-\newacronym{edp}{PDE}{Partial Differential Equation}
-\newacronym{gnc}{GNC}{Guidance, Navigation and Control}
-\newacronym{pinn}{PINN}{Physics-Informed Neural Network}
-\newacronym{bpinn}{B-PINN}{Bayesian Physics-Informed Neural Network}
-\newacronym{bnn}{BNN}{Bayesian Neural Network}
-\newacronym{pino}{PINO}{Physics-Informed Neural Operator}
-\newacronym{piml}{PIML}{Physics-Informed Machine Learning}
-\newacronym{sciml}{SciML}{Scientific Machine Learning}
-\newacronym{ml}{ML}{Machine Learning}
-\newacronym{ffnn}{FFNN}{Feedforward Neural Network}
-\newacronym{no}{NO}{Neural Operator}
-\newacronym{ecss}{ECSS}{European Cooperation for Space Standardization}
-\newacronym{smp}{SMP}{Simulation Model Portability}
-\newacronym{esa}{ESA}{European Space Agency}
-\newacronym{cnes}{CNES}{Centre National d'Études Spatiales}
-\newacronym{inria}{INRIA}{Institut National de Recherche en Informatique et en Automatique}
-\newacronym{onera}{ONERA}{Office National d'Études et de Recherches Aérospatiales}
-\newacronym{mpc}{MPC}{Model Predictive Control}
-\newacronym{trl}{TRL}{Technology Readiness Level}
-\newacronym{uq}{UQ}{Uncertainty Quantification}
-\newacronym{vv}{V\&V}{Verification and Validation}
-
-\AfterPreamble{\hypersetup{
-		pdfauthor={Ludovic Andrieux},
-		pdftitle={PhD proposal},
-		pdfsubject={Modeling of propellant sloshing in space vehicle tanks under micro-gravity or low-g maneuver through physics informed machine learning.}
-}}
-
-% Bibliography
-\usepackage[
-backend=biber,        % default compiler for biblatex
-sorting=nyt,          % sort by name, year, title
-citestyle=numeric, % citation style author-year
-bibstyle=numeric,  % bibliography style alphabetic
-]{biblatex}
-
-\addbibresource{ESA.bib} % Your .bib file name
-\addbibresource{UQ.bib} % Your .bib file name
-
-\title{PhD Proposal}
-\author{Ludovic Andrieux}
-\date{\today}
+\title{\textbf{Development of Physics-Informed Hybrid Turbulence and
+		Near-Wall Modelling Approaches for CFD Simulations}}
+\author{Preliminary PhD Research Proposal}
+\date{}
 
 \begin{document}
 	\maketitle
 	
-	\begin{tcolorbox}[colback=gray!0, colframe=black, sharp corners, boxrule=0.5pt]
-		Modeling of propellant sloshing in space vehicle tanks under micro-gravity or low-g maneuver through physics informed machine learning.
-	\end{tcolorbox}
+	\section{Scientific context}
 	
-	\section*{Keywords}
+	Numerical simulation of turbulent flows is an essential tool for the
+	design and optimization of many industrial systems. Reynolds-averaged
+	Navier--Stokes (RANS) approaches provide a useful compromise between
+	computational cost and predictive capability. However, they rely on
+	turbulence closure models to represent the effects of velocity
+	fluctuations on the mean flow.
 	
-	Propellant sloshing, space tanks, \acrshort{cfd}, pendulum models, \acrshort{pinn}, \acrshort{gnc} simulation, \acrshort{ecss}/\acrshort{smp}
+	The modelling of near-wall regions is another major challenge.
+	Boundary layers govern viscous friction, momentum and heat transfer,
+	and the onset of flow separation and reattachment. Their numerical
+	representation strongly depends on the turbulence model, the
+	near-wall treatment and the mesh resolution.
 	
-	\section*{Desired Profile and Skills}
+	Conventional approaches include eddy-viscosity models, wall-resolved
+	strategies and wall functions. These methods may exhibit limitations
+	in complex configurations, particularly in the presence of pressure
+	gradients, flow separation, strong interactions or changes in flow
+	regime.
 	
-	\begin{itemize}
-		\item Engineering degree or Master's degree in aerospace or applied data science.
-		
-		\item Skills in fluid mechanics, numerical simulation (\acrshort{cfd}), reduced-order modeling methods (mass-spring model, pendulum).
-		
-		\item Interest or experience in physics-informed machine learning (\acrshort{pinn}, \acrshort{piml} and \acrshort{sciml}).
-		
-		\item Proficiency in C++ and/or Python, familiarity with \acrshort{ecss}/\acrshort{smp} standards is a plus.
-	\end{itemize}
+	Physics-informed machine learning (PIML), including physics-informed
+	neural networks (PINNs), offers opportunities to combine simulation
+	or experimental data with physical constraints derived from governing
+	equations. Hybrid approaches combining existing physical models with
+	learned corrections may improve the prediction of turbulent and
+	near-wall flows while controlling computational cost.
 	
-	\section*{PhD Project Description}
+	\section{Research question}
 	
-	\glspl{pinn} represent a new paradigm in \gls{sciml}, capable of solving both direct and inverse problems for nonlinear \glspl{edp} \cite{raissiPhysicsinformedNeuralNetworks2019}. By integrating underlying physical constraints into the architecture of a \gls{ffnn}, \glspl{pinn} can be trained as surrogate models with little to no labeled data for inferring solutions to \glspl{edp} \cite{cuomoScientificMachineLearning2022}.
-	In the current literature, the implementation of \glspl{pinn} is seen both as a complement and a potential alternative to existing numerical techniques, across a wide range of research fields in science and engineering \cite{maoPhysicsinformedNeuralNetworks2020, buosoPersonalisingLeftventricularBiophysical2021, caiPhysicsInformedNeuralNetworks2021}.
-	Moreover, some frameworks embed \gls{uq} by design \cite{yangBPINNsBayesianPhysicsInformed2021,zhangQuantifyingTotalUncertainty2018} which make \acrshort{pinn} a very interesting candidate for surrogate models in engineering, where robustness of computed solution constitutes an important topic.
+	The general research question is:
 	
-	\subsection*{Context}
+	\begin{quote}
+		How can physics-informed machine learning improve turbulence and
+		near-wall modelling in CFD simulations while ensuring physical
+		consistency, robustness and manageable computational cost?
+	\end{quote}
 	
-	The behavior of propellants in space launcher tanks directly impacts flight stability, the performance of flight control algorithms, and mission success. During propelled phases, the dynamic effects of sloshing masses can be efficiently modeled using equivalent pendulum models (see for example \cite{ibrahimLiquidSloshingDynamics2005a}), but these models become limited when the acceleration regime becomes too weak (and even non-functional in micro-gravity), the sloshing motion too large, or when dominant biphasic behavior occurs.
+	This question will be refined according to the industrial application
+	selected for the project. Potential directions include improving a
+	turbulence closure, a wall treatment, the prediction of near-wall
+	quantities, or their coupling.
 	
-	\subsection*{Problem}
-	
-	In a numerical simulation context, especially for flight control validation and qualification, it is essential to have models that are accurate, fast, and adaptable, capable of representing physical phenomena at different scales and under various flight conditions.
-	The current approaches struggle to provide a generic, fast, and reliable framework for modeling propellant sloshing during all flight phases. \acrshort{cfd} provides accurate but costly results, reduced models (pendulums, mass-spring) are effective during powered phases with relatively small sloshing angles (excluding the flip maneuver of the reusable launch vehicle), while \acrshort{pinn} offer a promising trade-off between accuracy and cost.
-	
-	\subsection*{Objectives}
-	
-	This thesis aims to provide reduced models for sloshing in space vehicle tanks in low-g and micro-gravity through \acrshort{piml} since no standard exists.
+	\section{Research objectives}
 	
 	The main objectives are:
+	
 	\begin{enumerate}
-		\item Develop a modular C++ software architecture:
-		\begin{itemize}
-			\item \acrshort{cfd} models (for dataset generation and end to end closed-loop reference simulation),
-			\item Integration of \acrshort{pinn}/\acrshort{piml} models,
-			\item Interoperability with \acrshort{ecss}/\acrshort{smp} standards and pre-existing pendulum and mass-spring models.
-		\end{itemize}
-		\item Explore, compare, and synthesize sloshing modeling methods:
-		\begin{itemize}
-			\item Analytical approach (small angles, linear, pendulum),
-			\item Numerical \acrshort{cfd} simulation (compressible gas and liquid with free surface, evaporation and thermal transport, extraction of wall forces),
-			\item \acrfull{pinn}, \acrfull{no} and \acrfull{pino}.
-			
-			\item Uncertainty and robustness of reduced models through MC-dropout, ensembles,  \acrshort{bpinn}, heteroscedatic \acrshort{pinn}, or domain decomposition.
-		\end{itemize}
-		\item Propose a model selection strategy based on:
-		\begin{itemize}
-			\item Required fidelity level,
-			\item Simulation constraints,
-			\item Flight phase and environment.
-		\end{itemize}
+		\item \textbf{Review turbulence models and near-wall treatments.}
+		Analyse common RANS models, their assumptions, validity ranges and
+		limitations, with particular attention to boundary layers,
+		wall shear stress and separated flows.
+		
+		\item \textbf{Investigate machine learning methods for CFD.}
+		Compare PINN, PIML and hybrid approaches combining physical solvers
+		with data-driven models.
+		
+		\item \textbf{Develop hybrid models.}
+		Explore learned corrections to existing turbulence closures,
+		improvements to wall laws, and the prediction of near-wall
+		quantities such as wall shear stress and skin-friction coefficient.
+		
+		\item \textbf{Embed physical constraints.}
+		Investigate the use of invariance, equivariance, realizability,
+		positivity, conservation and boundary-condition consistency.
+		
+		\item \textbf{Assess performance and generalization.}
+		Compare the proposed approaches with conventional CFD methods in
+		terms of accuracy, robustness, generalization capability and
+		computational cost.
 	\end{enumerate}
 	
-	\section*{Methodological Approach}
+	\section{Proposed methodology}
 	
-	The thesis will rely on a structured approach divided into three main components:
-	\begin{enumerate}
-		\item Physical and numerical modeling of the fluid mechanics problem, with the aim of defining test cases (low-g maneuver and micro-gravity) and implementing them to generate the datasets for neural network models.
-		
-		An incremental approach may be envisioned in order to gradually refine the model with a growing complexity of phenomena to implement:
-		\begin{itemize}
-			\item incompressible gas-liquid system with a free surface,
-			\item gas compressibility and source terms,
-			\item thermal transport and phase change.
-		\end{itemize}
-		
-		Special attention will be given to the preparation of the dataset, as the data-driven approach strongly relies on it.
-		
-		\item Development of full (\acrshort{cfd} base on previous modeling)  and surrogate (\acrshort{pinn} or \acrshort{piml}) models according to \acrshort{ecss}/\acrshort{smp} standards for integration into an industrial environment that ensures good portability across various simulation environments.
-		
-		\item Performance evaluation on the trade-off between accuracy (with uncertainty quantification) and speed through integration of models into a closed-loop digital simulator and development of recommendations for model selection based on usage.
-	\end{enumerate}
+	\subsection{Reference physical models}
 	
-	\section*{Proposed Approach}
+	The first step will be to study the RANS equations and commonly used
+	turbulence closures, including Spalart--Allmaras, $k$--$\varepsilon$
+	and $k$--$\omega$ SST. Their associated near-wall treatments will
+	also be investigated, distinguishing wall-resolved approaches from
+	wall functions.
 	
-	\begin{table}[h]
-		\centering
-		\begin{tabularx}{\textwidth}{l X}
-			
-			\hline
-			
-			Period & Step \\
-			
-			\hline
-			
-			Semester 1 & Literature review, construction of test cases, mathematical formulation of the problem \\
-			Semester 2 & \acrshort{cfd} simulations, data extraction, initial \acrshort{pinn} prototypes \\
-			Semester 3 & Development of the modular library, integration of \acrshort{pinn} and CFD models \\
-			Semester 4 & Evaluation, benchmarks, model selection strategy \\
-			Semester 5 & Integration into a numerical reference simulator to be defined, end-to-end benchmark \\
-			Semester 6 & Finalization, defense, software submission if applicable \\
-			
-			\hline
-			
-		\end{tabularx}
-		\caption{Project timeline}
-	\end{table}	
+	Relevant quantities may include velocity profiles, Reynolds
+	stresses, turbulent viscosity, wall shear stress $\tau_w$ and
+	skin-friction coefficient $C_f$.
 	
-	\section*{Scientific and Industrial Contributions}
+	\subsection{Identification of modelling errors}
 	
-	Accurate and fast evaluation tools for the modeling of propellants in launch vehicle tanks are expected.
+	Differences between numerical predictions and reference data
+	(experimental measurements, DNS or LES) will be characterized.
+	Particular attention will be paid to mesh sensitivity, near-wall
+	treatment, pressure gradients and flow separation.
 	
-	In addition, this synthetic approach is expected to provide deeper insights into the limitations and complementarities of analytical models, \acrshort{cfd}, and \acrlong{ml}.
+	\subsection{Development of hybrid models}
 	
-	Specifically, a direct contribution is expected regarding the modeling of the physical phenomenon:
-	\begin{itemize}
-		\item A reduced model for sloshing in micro-gravity: where the state of the art does not provide anything usable in an environment coupled with \acrshort{gnc} algorithms, unlike phases under acceleration.
-		\item Embeddable sloshing models for flight software: enabling the integration of physically accurate sloshing behavior directly into on-board flight codes for real-time simulation and control.
-		\item Initialization of pendulum models after an orbital phase: where the current state of knowledge forces us to randomly generate the initial state. The goal is to reduce such conservatism.
-		\item Implementation of models during the flip maneuver of reusable launchers: where the dynamics of the launcher may impact sloshing behavior, moving beyond the applicability domain of pendulum models.
-	\end{itemize}
-	A direct contribution to the development of a launcher project, with the ability to simulate complete cases typically simulated via \acrshort{cfd} coupling later in the project.
-	
-	Finally, through integration into an industrial environment, we expect significant operational gains.
-	
-	\subsection*{Novelty}
-	
-	While \acrshortpl{pinn} have been successfully applied to terrestrial free-surface flows and generic two-phase fluid benchmarks, no published work addresses propellant tank sloshing in microgravity or low-g launcher maneuvres, including cryogenic compressible two-phase physics and thermal/phase-change effects, with controller-ready surrogates that are \acrshort{ecss}/\acrshort{smp}-compliant.
-	Existing aerospace-related work is either not physics-informed (using deep learning only, less explainable, and lacking the robustness required by \acrshort{vv} processes) or restricted to simplified problems (excluding cryogenics and spaceflight conditions such as microgravity).
-	
-	
-	This PhD presents a unique combination of technique and use case:
+	Depending on the selected physical problem, several strategies may
+	be considered:
 	
 	\begin{itemize}
-		\item Technique: Advances \acrshort{pinn}/\acrshort{pino} for nonlinear, multiphase \acrshortpl{edp} capturing on-board propellant physics (compressible gas–liquid interactions, free-surface dynamics, thermal transport and phase change, tank geometry and boundary conditions), with differentiability properties that can be used for \gls{mpc}.
-		
-		\item Use case: Space launcher tanks during microgravity, flip, or transition phases, for which no analytical or reduced models are currently operational.
+		\item learned corrections to an existing turbulence closure;
+		\item machine-learning-based wall laws or corrections to
+		near-wall treatments;
+		\item prediction of near-wall quantities from available data;
+		\item coupling of a CFD solver with a machine learning model.
 	\end{itemize}
 	
+	An illustrative correction to turbulent viscosity could be written as:
+	\[
+	\nu_t^{\mathrm{hyb}} =
+	\nu_t^{\mathrm{RANS}} + \Delta\nu_t^{\mathrm{ML}}.
+	\]
+	Similarly, a learned wall treatment could estimate a wall quantity
+	from locally available flow variables. These expressions illustrate
+	possible strategies and do not prescribe the final model.
 	
-	\subsection*{Maturity}
+	\subsection{Integration of physical knowledge}
 	
+	Depending on the problem, the learning framework will incorporate
+	governing equations, boundary conditions and relevant physical
+	properties. Constraints may be embedded in the loss function, the
+	network architecture or the formulation of the hybrid model itself.
 	
-	State of the art: \acrshortpl{pinn} are at \acrshort{trl} 2–3 in fluid mechanics; proven for simpler \acrshortpl{pinn}, non-cryogenic two-phase flows, and non-aerospace domains.
-	\\
+	Specific attention will be given to near-wall challenges, including
+	steep gradients, multiple characteristic scales, no-slip boundary
+	conditions and the accuracy of derivatives required to estimate
+	wall shear stress.
 	
-	Gap: No application to aerospace tanks with cryogenic thermodynamics, no integration into industrial simulation environments, no control-loop embedding.
-	\\
-		
-	PhD suitability:
+	\subsection{Numerical and physical validation}
 	
+	The proposed approaches will be evaluated on benchmark cases suited
+	to the selected problem. Academic configurations such as turbulent
+	channel flow, backward-facing step and periodic hills may be used
+	before moving to the industrial application.
+	
+	Validation may consider:
 	\begin{itemize}
-		\item \acrshort{cfd} and analytical models for dataset generation are available from \acrshort{esa}/\acrshort{cnes}/\acrshort{onera}.
-		
-		\item \acrshort{pinn}/\acrshort{pino} toolchains (PyTorch/TensorFlow, JAX, DeepXDE) are mature enough for immediate prototyping.
-		
-		\item \acrshort{ecss}/\acrshort{smp} interface specifications are public and can be implemented alongside model development.
-		
-	\end{itemize}	
-	A 3–4 year research arc allows deepening physics complexity (phase change, boil-off), improving surrogate training stability, and performing closed-loop validation.
+		\item velocity profiles and turbulence quantities;
+		\item wall shear stress and skin-friction coefficient;
+		\item separation and reattachment locations;
+		\item mesh and near-wall treatment sensitivity;
+		\item robustness and generalization to different conditions;
+		\item computational cost and integration into a CFD solver.
+	\end{itemize}
 	
-	\textbf{Target \acrshort{trl} after PhD: 4–5} — \acrshort{pinn} validated in end-to-end simulation with representative software in closed-loop, ready for extension to flight-representative testbeds.
+	Any potential reduction in mesh or computational cost will be
+	assessed against conventional simulations using appropriately
+	resolved meshes and properly configured models.
 	
+	\section{Expected outcomes}
 	
+	The project may lead to:
+	\begin{itemize}
+		\item a better understanding of the limitations of conventional
+		turbulence closures and near-wall treatments;
+		\item hybrid models combining physical knowledge and
+		data-driven learning;
+		\item improved prediction of relevant near-wall and/or turbulence
+		quantities;
+		\item a validation methodology assessing accuracy, robustness and
+		computational cost;
+		\item a demonstration on an industrial application.
+	\end{itemize}
 	
-	\nocite{*}
+	\section{Scope and flexibility}
 	
-	\printbibliography[title=Indicative Bibliography]
+	The research topic is intentionally kept open at this stage.
+	The choice of industrial application, available data and computational
+	constraints will determine the relative importance of the different
+	research directions.
 	
-	\section*{Envisioned Collaborations}
-	
-	\acrshort{esa}, \acrshort{cnes}, \acrshort{inria}, \acrshort{onera}
-	
-	\section*{Host Laboratory}
-	
-	TBD
-	
-	\printglossaries
+	The central objective will remain the improvement of CFD modelling
+	through physics-informed hybrid approaches. Turbulence closure and
+	near-wall modelling are complementary research directions, whose
+	relative importance may evolve according to the selected application.
 	
 \end{document}

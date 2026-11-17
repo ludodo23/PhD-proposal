@@ -1,250 +1,218 @@
-\documentclass[12pt]{article}
-\usepackage[a4paper,margin=2.5cm]{geometry}
-\usepackage[french]{babel}
+\documentclass[11pt,a4paper]{article}
+
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{csquotes}
-\usepackage[colorlinks=true, linkcolor=black, citecolor=black, urlcolor=blue]{hyperref}
-\usepackage[acronym]{glossaries}
-\usepackage[most]{tcolorbox}
-\usepackage{tabularx}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{hyperref}
 
-\makeglossaries
+\geometry{margin=2.5cm}
+\setlist[itemize]{leftmargin=1.5em}
+\setlist[enumerate]{leftmargin=1.8em}
 
-\newacronym{cfd}{CFD}{Computational Fluid Dynamics}
-\newacronym[
-plural=EDPs,
-longplural=Équations aux Dérivées Partielles,
-firstplural=Équations aux Dérivées Partielles (EDPs)
-]{edp}{EDP}{Équation aux Dérivées Partielles}
-\newacronym{gnc}{GNC}{Guidance, Navigation and Control}
-\newacronym{pinn}{PINN}{Physics-Informed Neural Network}
-\newacronym{bpinn}{B-PINN}{Bayesian Physics-Informed Neural Network}
-\newacronym{pino}{PINO}{Physics-Informed Neural Operator}
-\newacronym{piml}{PIML}{Physics-Informed Machine Learning}
-\newacronym{sciml}{SciML}{Scientific Machine Learning}
-\newacronym{ml}{ML}{Machine Learning}
-\newacronym{ffnn}{FFNN}{Feedforward Neural Network}
-\newacronym{no}{NO}{Neural Operator}
-\newacronym{ecss}{ECSS}{European Cooperation for Space Standardization}
-\newacronym{smp}{SMP}{Simulation Model Portability}
-\newacronym{esa}{ESA}{European Space Agency}
-\newacronym{cnes}{CNES}{Centre National d'Études Spatiales}
-\newacronym{inria}{INRIA}{Institut National de Recherche en Informatique et en Automatique}
-\newacronym{onera}{ONERA}{Office National d'Études et de Recherches Aérospatiales}
-\newacronym{mpc}{MPC}{Model Predictive Control}
-\newacronym{trl}{TRL}{Technology Readiness Level}
-\newacronym{uq}{UQ}{Uncertainty Quantification}
-\newacronym{vv}{V\&V}{Verification and Validation}
-
-
-
-\AfterPreamble{\hypersetup{
-		pdfauthor={Ludovic Andrieux},
-		pdftitle={Proposition de sujet de thèse},
-		pdfsubject={Modélisation des ballottements d’ergols dans les réservoirs de véhicules spatiaux en condition de micro-gravité ou sous faible facteur de charge par apprentissage automatique informé par la physique.
-		}
-}}
-
-% Bibliographie
-\usepackage[
-backend=biber,        % compilateur par défaut pour biblatex
-sorting=nyt,          % trier par nom, année, titre
-citestyle=numeric, % style de citation auteur-année
-bibstyle=numeric,  % style de bibliographie alphabétique
-]{biblatex}
-
-\addbibresource{ESA.bib} % Le nom de ton fichier .bib
-\addbibresource{UQ.bib} % Your .bib file name
-
-\title{Proposition de sujet de thèse}
-\author{Ludovic Andrieux}
-\date{\today}
-
-
+\title{\textbf{Développement de modèles hybrides de turbulence et de
+		modélisation pariétale par apprentissage automatique informé par la
+		physique pour les simulations CFD}}
+\author{Proposition préliminaire de sujet de thèse}
+\date{}
 
 \begin{document}
 	\maketitle
 	
-	\begin{tcolorbox}[colback=gray!0, colframe=black, sharp corners, boxrule=0.5pt]
-	Modélisation des ballottements d’ergols dans les réservoirs de véhicules spatiaux en conditions de micro-gravité ou sous faible facteur de charge par apprentissage automatique informé par la physique.
-	\end{tcolorbox}
+	\section{Contexte scientifique}
 	
-	\section*{Mots-clés}
+	La simulation numérique des écoulements turbulents constitue un outil
+	essentiel pour la conception et l'optimisation de nombreux systèmes
+	industriels. Les approches fondées sur les équations moyennées de
+	Navier--Stokes (RANS) offrent un compromis entre précision et coût de
+	calcul. Elles reposent toutefois sur des modèles de fermeture turbulente
+	destinés à représenter l'effet des fluctuations de vitesse sur
+	l'écoulement moyen.
 	
-	Ballottements d'ergols, réservoirs spatiaux, \acrshort{cfd}, modèles pendulaires, \acrshort{pinn}, simulation \acrshort{gnc}, \acrshort{ecss}/\acrshort{smp}
+	La modélisation des régions proches des parois constitue un enjeu
+	complémentaire majeur. Les couches limites contrôlent notamment les
+	frottements visqueux, les transferts de quantité de mouvement et de
+	chaleur, ainsi que l'apparition éventuelle de phénomènes de décollement
+	et de recollement. Leur représentation numérique dépend fortement du
+	modèle de turbulence, du traitement pariétal et de la résolution du
+	maillage.
 	
-	\section*{Profil et compétences recherchées}
+	Les approches classiques reposent notamment sur des modèles de
+	viscosité turbulente, des traitements intégrés jusqu'à la paroi
+	(\emph{wall-resolved}) ou des lois de paroi (\emph{wall functions}).
+	Ces méthodes présentent des limites dans certaines configurations,
+	notamment en présence de gradients de pression, de décollements,
+	d'interactions complexes ou de changements de régime.
 	
-	\begin{itemize}
-		\item Diplôme d’ingénieur ou Master 2 en aérospatial ou data science appliquée.
-		
-		\item Compétences en mécanique des fluides, simulation numérique (\acrshort{cfd}), méthodes de modélisation réduite (modèle masse-ressort, pendule).
-		
-		\item Intérêt ou expérience en machine learning physique (\acrshort{pinn}, \acrshort{piml} and \acrshort{sciml}).
-		
-		\item Maîtrise du langage C++ et/ou Python, familiarité avec les standards \acrshort{ecss}/\acrshort{smp} appréciée.
-	\end{itemize}
+	Les méthodes d'apprentissage automatique informées par la physique
+	(\emph{Physics-Informed Machine Learning}, PIML), parmi lesquelles les
+	réseaux de neurones informés par la physique (PINN), offrent des
+	perspectives pour exploiter conjointement des données de simulation ou
+	expérimentales et les contraintes issues des équations physiques.
+	L'association de modèles physiques existants et de corrections
+	apprises pourrait permettre d'améliorer la prédiction des écoulements
+	turbulents et des phénomènes pariétaux, tout en maîtrisant le coût de
+	calcul.
 	
+	\section{Problématique}
 	
-	\section*{Présentation du projet doctoral}
+	La question scientifique générale est la suivante :
 	
-	Les réseaux de neurones informés par la physique, ou \glspl{pinn} constituent un nouveau paradigme de l’apprentissage profond, capable de résoudre à la fois des problèmes directs et inverses pour des \glspl{edp} non linéaires \cite{raissiPhysicsinformedNeuralNetworks2019}. En intégrant des contraintes physiques sous-jacentes dans l’architecture d’un réseau de neurones à propagation avant, ou \gls{ffnn}, les \glspl{pinn} peuvent être entraînés comme modèle de substitution avec peu ou pas de données étiquetées pour l’inférence de solutions d’\gls{edp} \cite{cuomoScientificMachineLearning2022}. Dans la littérature actuelle, l’implémentation des \glspl{pinn} est envisagée à la fois comme complément et comme alternative potentielle aux techniques numériques existantes, dans un large éventail de domaines de recherche en sciences et en ingénierie \cite{maoPhysicsinformedNeuralNetworks2020,buosoPersonalisingLeftventricularBiophysical2021, caiPhysicsInformedNeuralNetworks2021}.
-	En outre, certains designs prennent nativement en compte la gestion des incertitudes, ou \gls{uq} \cite{yangBPINNsBayesianPhysicsInformed2021,zhangQuantifyingTotalUncertainty2018} ce qui fait des \glspl{pinn} un outil intéressant en tant que modèle de substitution en ingénierie, où la robustesse des solutions fournies par un code de calcul constitue un sujet important.
+	\begin{quote}
+		Comment l'apprentissage automatique informé par la physique peut-il
+		améliorer la modélisation de la turbulence et des phénomènes proches
+		des parois dans les simulations CFD, tout en garantissant la
+		cohérence physique, la robustesse et un coût de calcul maîtrisé ?
+	\end{quote}
 	
-	\subsection*{Contexte}
+	Cette problématique pourra être précisée en fonction du cas
+	d'application industriel retenu. Elle pourra notamment porter sur
+	l'amélioration d'une fermeture turbulente, d'une loi de paroi, de la
+	prédiction des grandeurs pariétales ou de leur couplage.
 	
+	\section{Objectifs scientifiques}
 	
-	Le comportement des ergols dans les réservoirs de lanceurs spatiaux a un impact direct sur la stabilité du vol, la performance des algorithmes de contrôle de vol, et la réussite de la mission. Lors des phases propulsées, les effets dynamiques des masses ballottantes peuvent être modélisés efficacement à l'aide de pendules équivalents (voir par exemple \cite{ibrahimLiquidSloshingDynamics2005a}), mais ces modèles deviennent limités dès que le régime d’accélération devient trop faible (et même inopérant en micro-gravité), le mouvement des masses ballottantes trop important, ou encore le comportement diphasique dominant.
+	Les objectifs envisagés sont les suivants :
 	
-	\subsection*{Problématique}
-	
-	Dans un contexte de simulation numérique, notamment dans un cadre de validation et de qualification du contrôle de vol, il est essentiel de disposer de modèles à la fois précis, rapides et adaptables, capables de représenter les phénomènes physiques à différentes échelles et dans différents contextes de vol.
-	Les approches actuelles peinent à fournir un cadre générique, rapide et fiable pour modéliser les ballottements d’ergols dans toutes les phases de vol. La \acrshort{cfd} offre des résultats précis mais coûteux, les modèles réduits (typiquement les modèles de pendules) sont efficaces lors des phases propulsées mais sous des conditions d'angles de ballottements relativement faibles (excluant les phases de retournement de lanceur réutilisable), tandis que les réseaux de neurones informés par la physique (\gls{pinn}) offrent un compromis prometteur entre précision et coût.
-	
-	\subsection*{Objectifs}
-	
-	Cette thèse vise à développer des modèles réduits pour les ballottements d'ergols dans les réservoirs de véhicules spatiaux en micro-gravité et sous faible accélération à l'aide de \acrfull{piml} puisqu'aucun standard n'existe.
-	
-	Les objectifs principaux sont :
 	\begin{enumerate}
-		\item Développer une architecture logicielle C++ modulaire :
-		\begin{itemize}
-			\item Modèles \acrshort{cfd} (pour la constitution du jeu de données et les simulations boucle fermée end-to-end),
-			\item Intégration de modèles \gls{pinn}/\acrshort{piml},
-			\item Interopérabilité avec les standards \acrshort{ecss}/\acrshort{smp} et les modèles pendulaires et masse-ressort existants.
-		\end{itemize}
-		\item Explorer, comparer et synthétiser les méthodes de modélisation des ballottements :
-		\begin{itemize}
-			\item Approche analytique (petits angles, linéaires, pendules),
-			\item Simulation numérique \acrshort{cfd} (gaz compressible et liquide avec interface libre, évaporation et transfert thermique, extraction d'efforts sur les parois),
-			\item Réseaux de neurones informés par la physique (\gls{pinn}) et opérateurs neuronaux (\acrshort{no} et \acrshort{pino}).
-			\item Incertitude et robustesse des modèles réduits au travers du MC-dropout, méthode d'ensembles, \acrshort{bpinn}, ou décomposition de domaine.
-		\end{itemize}
-		\item Proposer une stratégie de sélection de modèle selon :
-		\begin{itemize}
-			\item Le niveau de fidélité requis,
-			\item Les contraintes de simulation,
-			\item La phase de vol et l'environnement.
-		\end{itemize}
+		\item \textbf{Établir un état de l'art des modèles de turbulence et
+			des traitements pariétaux.}
+		Analyser les modèles RANS usuels, leurs hypothèses, leurs domaines de
+		validité et leurs limites, en accordant une attention particulière
+		aux couches limites, aux contraintes pariétales et aux écoulements
+		séparés.
+		
+		\item \textbf{Étudier les méthodes d'apprentissage automatique
+			appliquées à la CFD.}
+		Comparer les approches PINN, PIML et les modèles hybrides combinant
+		solveurs physiques et apprentissage à partir de données.
+		
+		\item \textbf{Développer des modèles hybrides.}
+		Explorer l'apprentissage de corrections de fermetures turbulentes,
+		l'amélioration de lois de paroi ou la prédiction de grandeurs
+		pariétales telles que la contrainte de frottement et le coefficient
+		de frottement.
+		
+		\item \textbf{Intégrer des contraintes physiques.}
+		Étudier l'intégration de propriétés telles que l'invariance,
+		l'équivari ance, la réalisabilité, la positivité, la conservation et
+		le respect des conditions aux limites.
+		
+		\item \textbf{Évaluer les performances et la généralisation.}
+		Comparer les modèles proposés aux approches CFD conventionnelles,
+		en considérant la précision, la robustesse, la capacité de
+		généralisation et le coût de calcul.
 	\end{enumerate}
 	
+	\section{Démarche méthodologique envisagée}
 	
-	\section*{Approche méthodologique}
+	\subsection{Étude des modèles physiques de référence}
 	
-	La thèse s’appuiera sur une approche structurée en trois volets :
-	\begin{enumerate}
-		\item Les modélisation physiques et numériques du problème de mécanique des fluides, dans le but de définir des cas tests (accélérations à faible facteur de charge et micro-gravité) et les mettre en œuvre pour constituer le jeu de données pour les modèles neuronaux.
-		
-		Une approche incrémentale est envisagée pour enrichir la modélisation au fur et à mesure d'une monté en complexité des phénomènes à prendre en compte lors de l'implémentation :
-		\begin{itemize}
-			\item système gaz-liquide incompressible et interface libre,
-			\item compressibilité du gaz et représentativité des sources (représsurisation et écoulement sortant),
-			\item transfert thermique et changement de phase.
-		\end{itemize}
-		
-		\item Le développement de modèles complets (\acrshort{cfd}) et réduits (\gls{pinn} ou \acrshort{piml}) selon les standards \acrshort{ecss}/\acrshort{smp} pour une intégration dans un environnement industriel qui assurent une bonne portabilité dans différents environnements de simulation.
-		
-		\item L'évaluation des performances sur le compromis précision (avec quantification des incertitudes) / rapidité à l'aide d'intégration des modèles dans un simulateur numérique boucle fermée et établissement de recommandations pour le choix de modèle selon l'usage.	
-		
-	\end{enumerate}
+	Une première étape consistera à étudier les équations RANS et les
+	modèles de fermeture couramment employés, tels que Spalart--Allmaras,
+	$k$--$\varepsilon$ et $k$--$\omega$ SST. Les traitements pariétaux
+	associés seront analysés, en distinguant les approches intégrées
+	jusqu'à la paroi et les fonctions de paroi.
 	
-	\section*{Démarche envisagée}
+	Les grandeurs d'intérêt pourront inclure les profils de vitesse, les
+	contraintes de Reynolds, la viscosité turbulente, la contrainte
+	pariétale $\tau_w$ et le coefficient de frottement $C_f$.
 	
-	\begin{table}[h]
-		\centering
-		\begin{tabularx}{\textwidth}{l X}
-			
-			\hline
-			
-			Période & Étape \\
-			
-			\hline
-			
-			Semestre 1 & Revue bibliographique, construction des cas tests et formulation mathématique du problème \\
-			Semestre 2 & Simulations \acrshort{cfd}, extraction de données, premiers prototypes \acrshort{pinn} \\
-			Semestre 3 & Développement de la librairie modulaire, intégration de modèles \acrshort{pinn} et \acrshort{cfd} \\
-			Semestre 4 & Évaluation, étude comparative, stratégie de sélection de modèle \\
-			Semestre 5 & Intégration dans simulateur de référence tout numérique à sélectionner, étude de performance sur simulation complète \\
-			Semestre 6 & Finalisation, soutenance, dépôt logiciel si applicable \\
-			
-			\hline
-			
-		\end{tabularx}
-		\caption{Planning prévisionnel des étapes du projet}
-	\end{table}	
+	\subsection{Identification des sources d'erreur}
 	
-	\section*{Apports scientifiques et industriels}
+	Les écarts entre les simulations et les données de référence
+	(expérimentales, DNS ou LES) seront caractérisés. Une attention
+	particulière sera portée à la sensibilité au maillage, au traitement
+	pariétal, aux gradients de pression et aux phénomènes de séparation.
 	
-	Des outils d'évaluation à la fois rapides et réalistes de modélisation d'ergols dans les réservoirs de véhicule spatiaux sont attendus.
+	\subsection{Développement de modèles hybrides}
 	
-	Cette approche synthétique a pour objectif de mieux cerner les domaines de validité, les interactions et les complémentarités entre modèles analytiques, simulations \acrshort{cfd} et techniques de \acrlong{ml}
-	
-	Plus spécifiquement, un apport direct est attendu en ce qui concerne la modélisation du phénomène physique. Typiquement :
-	\begin{itemize}
-		\item Une modélisation réduite des ballottements en micro-gravité : où l'état de l'art ne fournit pas de modèle réduit qui soit utilisable dans un environnement couplé avec des algorithmes \acrshort{gnc}, contrairement aux phases sous accélération.
-		\item Des modèles de ballottements embarquable: permettre l'intégration dans un code de vol de modèles précis pour le pilotage et la simulation en temps réel.
-		\item L'initialisation des modèles pendulaires après une phase orbitale : où l'état actuel des connaissances nous pousse à tirer aléatoirement cet état initial. On cherche alors à réduire ces conservatismes.
-		\item La mise en œuvre de modèles lors des phases de retournement des lanceurs réutilisables : où la dynamique du lanceur peut avoir un impact sur celle des ballottements qui fait sortir du domaine d'applicabilité des modèles pendulaires.
-	\end{itemize}
-	Un apport direct sur le déroulement d'un projet de développement de lanceur est aussi attendu, avec la capacité de simuler à l'aide de modèles \acrshort{ml} des cas complets qui sont généralement simulés par couplage \acrshort{cfd} tard dans le déroulement du projet.
-	
-	Enfin, au travers de l'intégration dans un environnement industriel, on estime un gain opérationnel conséquent.
-	
-	\subsection*{Innovation}
-	
-	Bien que les \glspl{pinn} aient été appliqués avec succès aux écoulements à surface libre terrestres et à des bancs d’essai fluides diphasiques génériques, aucun travail publié ne traite du ballottement des ergols dans les réservoirs en micro-gravité ou lors des manœuvres en faible gravité des lanceurs, en incluant la physique cryogénique diphasique compressible ainsi que les effets thermiques/de changement de phase, avec des modèles de substitution prêts à être intégrés aux contrôleurs et conformes aux normes \acrshort{ecss}/\acrshort{smp}.
-	Les travaux existants liés à l’aérospatial sont soit non informés par la physique (utilisant uniquement l’apprentissage profond, moins explicables, et sans la robustesse requise par les processus de \acrshort{vv}), soit limités à des problèmes simplifiés (excluant la cryogénie et les conditions spatiales telles que la microgravité).
-	
-	
-	
-	Cette thèse présente une combinaison unique de technique et de cas d’utilisation :
+	Plusieurs stratégies pourront être étudiées selon le problème
+	physique retenu :
 	
 	\begin{itemize}
-		\item Technique : Fait progresser l’état de l’art \acrshort{pinn}/\acrshort{pino} pour la capture d’\acrshortpl{edp} non linéaires multiphasiques décrivant la physique des ergols embarqués (interactions gaz–liquide compressibles, dynamique de surface libre, transport thermique et changement de phase, géométrie des réservoirs et conditions aux limites), avec des propriétés de différentiabilité exploitables pour le \gls{mpc}.
-		
-		\item Cas d’utilisation : Réservoirs de véhicules spatiaux pendant les phases de micro-gravité, de renversement ou de transition, pour lesquels aucun modèle analytique ou réduit n’est actuellement opérationnel.
+		\item correction apprise d'une fermeture turbulente existante ;
+		\item apprentissage d'une loi de paroi ou d'une correction de
+		traitement pariétal ;
+		\item prédiction de grandeurs pariétales à partir de données
+		disponibles ;
+		\item couplage d'un solveur CFD avec un modèle d'apprentissage
+		automatique.
 	\end{itemize}
 	
+	Une forme illustrative de correction de viscosité turbulente pourrait
+	être :
+	\[
+	\nu_t^{\mathrm{hyb}} =
+	\nu_t^{\mathrm{RANS}} + \Delta\nu_t^{\mathrm{ML}}.
+	\]
+	De même, une loi de paroi apprise pourrait estimer une grandeur
+	pariétale à partir des variables locales disponibles. Ces expressions
+	sont des exemples de stratégies possibles et ne préjugent pas du
+	choix final de la méthode.
 	
-	\subsection*{Degré de maturité}
+	\subsection{Intégration des connaissances physiques}
 	
+	Les modèles d'apprentissage seront conçus en intégrant, selon les
+	besoins, les équations gouvernantes, les conditions aux limites et des
+	propriétés physiques pertinentes. Les contraintes pourront être
+	introduites dans la fonction de perte, dans l'architecture du réseau
+	ou dans la formulation même du modèle hybride.
 	
-	État de l’art : Les \acrshort{pinn}s sont à un \acrshort{trl} de 2–3 en mécanique des fluides ; validés pour des \acrshort{pinn}s plus simples, pour des écoulements diphasiques non cryogéniques, et dans des domaines non liés à l’aérospatial.
-	\\
+	Une attention spécifique sera portée aux difficultés des régions
+	proches des parois : gradients élevés, échelles caractéristiques
+	multiples, respect des conditions de non-glissement et précision des
+	dérivées nécessaires à l'estimation des contraintes pariétales.
 	
-	Lacune : Aucune application aux réservoirs aérospatiaux avec thermodynamique cryogénique, aucune intégration dans les environnements de simulation industrielle, aucune insertion en boucle de contrôle.
-	\\
+	\subsection{Validation numérique et physique}
 	
-	Adéquation avec une thèse :
+	Les approches développées seront évaluées sur des cas de référence
+	adaptés au problème étudié. Des configurations académiques telles que
+	le canal turbulent, la marche descendante (\emph{backward-facing
+		step}) ou les \emph{periodic hills} pourront être considérées avant
+	l'application industrielle.
 	
+	La validation pourra s'appuyer sur :
 	\begin{itemize}
-		\item Les modèles \acrshort{cfd} et analytiques pour la génération de jeux de données sont disponibles auprès de l’\acrshort{esa}/\acrshort{cnes}/\acrshort{onera}.
-		
-		\item Les chaînes d’outils \acrshort{pinn}/\acrshort{pino} (PyTorch/TensorFlow, JAX, DeepXDE) sont suffisamment matures pour un prototypage immédiat.
-		
-		\item Les spécifications d’interface \acrshort{ecss}/\acrshort{smp} sont publiques et peuvent être mises en œuvre en parallèle du développement des modèles.
-		
-	\end{itemize}	
+		\item les profils de vitesse et les grandeurs turbulentes ;
+		\item les contraintes pariétales et coefficients de frottement ;
+		\item la position du décollement et du recollement ;
+		\item la sensibilité au maillage et au traitement pariétal ;
+		\item la robustesse et la généralisation à d'autres conditions ;
+		\item le coût de calcul et la facilité d'intégration dans un solveur.
+	\end{itemize}
 	
-	Un arc de recherche de 3–4 ans permet d’approfondir la complexité physique (changement de phase, ébullition), d’améliorer la stabilité de l’apprentissage des modèles de substitution et d’effectuer une validation en boucle fermée.
+	Le gain éventuel en coût de maillage ou de calcul devra être évalué
+	par comparaison avec des simulations conventionnelles correctement
+	maillées et paramétrées.
 	
-	\textbf{TRL cible après la thèse : 4–5} — modèle \acrshort{pinn} validé dans une simulation de bout en bout avec logiciel représentatif en boucle fermée, prêt pour une extension vers des bancs d’essai représentatifs du vol.
+	\section{Résultats attendus}
 	
+	Les travaux pourront conduire à :
+	\begin{itemize}
+		\item une meilleure compréhension des limites des fermetures
+		turbulentes et des traitements pariétaux classiques ;
+		\item des modèles hybrides combinant connaissances physiques et
+		apprentissage à partir de données ;
+		\item une amélioration de la prédiction de grandeurs d'intérêt
+		pariétales et/ou turbulentes ;
+		\item une méthodologie de validation permettant d'évaluer la
+		précision, la robustesse et le coût des approches proposées ;
+		\item une démonstration sur un cas d'application industriel.
+	\end{itemize}
 	
-	\nocite{*}
+	\section{Périmètre et évolutivité du sujet}
 	
-	\printbibliography[title=Bibliographie indicative]
+	Le sujet est volontairement formulé de manière ouverte à ce stade.
+	Le choix du cas industriel, des données disponibles et des contraintes
+	de calcul permettra de hiérarchiser les axes scientifiques.
 	
-	\section*{Collaborations envisagées}
-	
-	\acrshort{esa}, \acrshort{cnes}, \acrshort{inria}, \acrshort{onera}
-	
-	\section*{Laboratoire d'accueil}
-	
-	TBD
-	
-	\printglossaries
+	Le cœur du travail restera l'amélioration de la modélisation CFD par
+	des approches hybrides informées par la physique. La fermeture
+	turbulente et la modélisation pariétale constituent deux axes
+	complémentaires, dont l'importance relative pourra évoluer selon le
+	cas d'application.
 	
 \end{document}
