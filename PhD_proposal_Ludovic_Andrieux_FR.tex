@@ -12,10 +12,9 @@
 \setlist[itemize]{leftmargin=1.5em}
 \setlist[enumerate]{leftmargin=1.8em}
 
-\title{\textbf{Développement de modèles hybrides de turbulence et de
-		modélisation pariétale par apprentissage automatique informé par la
-		physique pour les simulations CFD}}
-\author{Proposition préliminaire de sujet de thèse}
+\title{\textbf{Développement de modèles de turbulence et de traitements pariétaux par apprentissage automatique informé par la physique pour l'accélération des simulations CFD}}
+
+	\author{Proposition préliminaire de sujet de thèse}
 \date{}
 
 \begin{document}
@@ -39,23 +38,8 @@
 	modèle de turbulence, du traitement pariétal et de la résolution du
 	maillage.
 	
-	Les approches classiques reposent notamment sur des modèles de
-	viscosité turbulente, des traitements intégrés jusqu'à la paroi
-	(\emph{wall-resolved}) ou des lois de paroi (\emph{wall functions}).
-	Ces méthodes présentent des limites dans certaines configurations,
-	notamment en présence de gradients de pression, de décollements,
-	d'interactions complexes ou de changements de régime.
-	
-	Les méthodes d'apprentissage automatique informées par la physique
-	(\emph{Physics-Informed Machine Learning}, PIML), parmi lesquelles les
-	réseaux de neurones informés par la physique (PINN), offrent des
-	perspectives pour exploiter conjointement des données de simulation ou
-	expérimentales et les contraintes issues des équations physiques.
-	L'association de modèles physiques existants et de corrections
-	apprises pourrait permettre d'améliorer la prédiction des écoulements
-	turbulents et des phénomènes pariétaux, tout en maîtrisant le coût de
-	calcul.
-	
+	Les approches classiques, notamment les modèles de viscosité turbulente et les lois de paroi, présentent des limites physiques et peuvent nécessiter des ressources numériques importantes. La combinaison de l'apprentissage automatique informé par la physique (PIML) avec les modèles RANS constitue une approche innovante pour répondre à ces enjeux. L'objectif prioritaire est de réduire le coût de calcul à précision comparable, sans dégrader la robustesse ni la cohérence physique. La démarche ira des corrections hybrides à la substitution de certaines briques de fermeture ou de traitement pariétal. Les données RANS constitueront une source privilégiée pour l'accélération ; leurs biais pourront être hérités par les modèles appris. Une amélioration de la fidélité physique sera étudiée lorsque des données indépendantes DNS, LES ou expérimentales seront disponibles.
+
 	\section{Problématique}
 	
 	La question scientifique générale est la suivante :
@@ -67,6 +51,8 @@
 		cohérence physique, la robustesse et un coût de calcul maîtrisé ?
 	\end{quote}
 	
+	L'objectif industriel prioritaire est la réduction du coût de calcul à précision comparable aux simulations RANS conventionnelles. Une amélioration de la fidélité physique constitue un objectif complémentaire.
+
 	Cette problématique pourra être précisée en fonction du cas
 	d'application industriel retenu. Elle pourra notamment porter sur
 	l'amélioration d'une fermeture turbulente, d'une loi de paroi, de la
@@ -89,7 +75,7 @@
 		Comparer les approches PINN, PIML et les modèles hybrides combinant
 		solveurs physiques et apprentissage à partir de données.
 		
-		\item \textbf{Développer des modèles hybrides.}
+		\item \textbf{Développer des modèles hybrides et de substitution.}
 		Explorer l'apprentissage de corrections de fermetures turbulentes,
 		l'amélioration de lois de paroi ou la prédiction de grandeurs
 		pariétales telles que la contrainte de frottement et le coefficient
@@ -97,7 +83,7 @@
 		
 		\item \textbf{Intégrer des contraintes physiques.}
 		Étudier l'intégration de propriétés telles que l'invariance,
-		l'équivari ance, la réalisabilité, la positivité, la conservation et
+		l'équivariance, la réalisabilité, la positivité, la conservation et
 		le respect des conditions aux limites.
 		
 		\item \textbf{Évaluer les performances et la généralisation.}
@@ -120,44 +106,25 @@
 	contraintes de Reynolds, la viscosité turbulente, la contrainte
 	pariétale $\tau_w$ et le coefficient de frottement $C_f$.
 	
-	\subsection{Identification des sources d'erreur}
-	
-	Les écarts entre les simulations et les données de référence
-	(expérimentales, DNS ou LES) seront caractérisés. Une attention
-	particulière sera portée à la sensibilité au maillage, au traitement
-	pariétal, aux gradients de pression et aux phénomènes de séparation.
-	
-	\subsection{Développement de modèles hybrides}
-	
-	Plusieurs stratégies pourront être étudiées selon le problème
-	physique retenu :
-	
-	\begin{itemize}
-		\item correction apprise d'une fermeture turbulente existante ;
-		\item apprentissage d'une loi de paroi ou d'une correction de
-		traitement pariétal ;
-		\item prédiction de grandeurs pariétales à partir de données
-		disponibles ;
-		\item couplage d'un solveur CFD avec un modèle d'apprentissage
-		automatique.
-	\end{itemize}
-	
-	Une forme illustrative de correction de viscosité turbulente pourrait
-	être :
-	\[
-	\nu_t^{\mathrm{hyb}} =
-	\nu_t^{\mathrm{RANS}} + \Delta\nu_t^{\mathrm{ML}}.
-	\]
-	De même, une loi de paroi apprise pourrait estimer une grandeur
-	pariétale à partir des variables locales disponibles. Ces expressions
-	sont des exemples de stratégies possibles et ne préjugent pas du
-	choix final de la méthode.
-	
+	\subsection{Identification des erreurs et des coûts}
+
+	Les études préparatoires seront ciblées afin de sélectionner rapidement les grandeurs à apprendre et les cas de référence. Les écarts aux références RANS et, lorsqu'elles existent, aux données DNS, LES ou expérimentales seront caractérisés séparément. Une analyse du coût des équations de transport, du maillage, du traitement pariétal et de la convergence permettra d'identifier les leviers d'accélération.
+
+	\subsection{Développement progressif de modèles hybrides et de substitution}
+
+	\begin{enumerate}
+	\item Corrections apprises des fermetures et des lois de paroi existantes, par exemple $\nu_t^{\mathrm{hyb}}=\nu_t^{\mathrm{RANS}}+\Delta\nu_t^{\mathrm{ML}}$.
+	\item Prédiction directe de la viscosité turbulente dynamique $\mu_t=\rho\nu_t$, des contraintes de Reynolds ou des grandeurs pariétales, afin d'évaluer la possibilité d'éviter certaines équations de transport ou de réduire les exigences de maillage.
+	\item Substitution complète de certaines briques de fermeture ou de traitement pariétal par des modèles appris, tout en conservant les équations de conservation du solveur CFD.
+	\item Étude de méthodes avancées, notamment PINN et opérateurs neuronaux, et de leur couplage avec le solveur CFD.
+	\end{enumerate}
+	Chaque étape fera l'objet d'une validation a priori puis a posteriori lorsque le couplage est disponible. L'accélération ne sera pas présumée.
+
 	\subsection{Intégration des connaissances physiques}
 	
 	Les modèles d'apprentissage seront conçus en intégrant, selon les
 	besoins, les équations gouvernantes, les conditions aux limites et des
-	propriétés physiques pertinentes. Les contraintes pourront être
+	propriétés physiques pertinentes telles que l'invariance, l'équivariance, la réalisabilité, la positivité et la conservation. Ces propriétés favorisent la robustesse, qui devra être vérifiée. Les contraintes pourront être
 	introduites dans la fonction de perte, dans l'architecture du réseau
 	ou dans la formulation même du modèle hybride.
 	
@@ -174,6 +141,10 @@
 		step}) ou les \emph{periodic hills} pourront être considérées avant
 	l'application industrielle.
 	
+	Les cas seront sélectionnés progressivement : canal turbulent et plaque plane, marche descendante, cylindre, sphère et periodic hills, profils NACA 0012 et RAE, configurations DLR-F6 et ONERA M6, puis tuyères et cas industriels, éventuellement de vol. Les ressources \href{https://www.nasa.gov/nasa-turbulence-modeling-resource/}{NASA Turbulence Modeling Resource} et \href{https://www.grc.nasa.gov/WWW/wind/valid/archive.html}{NASA CFD Validation Archive} guideront cette sélection. La liste n'est pas exhaustive ni obligatoire.
+
+	Le facteur d'accélération $S=T_{\mathrm{RANS}}/T_{\mathrm{ML}}$ sera mesuré à précision comparable, sur matériel et critères de convergence comparables, en incluant l'inférence et en distinguant les coûts de production des données et d'entraînement.
+
 	La validation pourra s'appuyer sur :
 	\begin{itemize}
 		\item les profils de vitesse et les grandeurs turbulentes ;
@@ -196,7 +167,7 @@
 		turbulentes et des traitements pariétaux classiques ;
 		\item des modèles hybrides combinant connaissances physiques et
 		apprentissage à partir de données ;
-		\item une amélioration de la prédiction de grandeurs d'intérêt
+		\item une réduction recherchée du coût de calcul à précision comparable et, si les données le permettent, une amélioration de la prédiction de grandeurs d'intérêt
 		pariétales et/ou turbulentes ;
 		\item une méthodologie de validation permettant d'évaluer la
 		précision, la robustesse et le coût des approches proposées ;
@@ -209,10 +180,12 @@
 	Le choix du cas industriel, des données disponibles et des contraintes
 	de calcul permettra de hiérarchiser les axes scientifiques.
 	
-	Le cœur du travail restera l'amélioration de la modélisation CFD par
+	Le cœur du travail restera l'accélération des simulations CFD à précision comparable par
 	des approches hybrides informées par la physique. La fermeture
 	turbulente et la modélisation pariétale constituent deux axes
 	complémentaires, dont l'importance relative pourra évoluer selon le
 	cas d'application.
 	
+	Une extension aux lois de paroi thermiques sera envisagée dès la conception des modèles, notamment pour la prédiction du flux thermique pariétal et du transport turbulent de chaleur lorsque ces effets sont significatifs.
+
 \end{document}
