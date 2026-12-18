@@ -39,14 +39,26 @@
 	strategies and wall functions. These methods may exhibit limitations
 	in complex configurations, particularly in the presence of pressure
 	gradients, flow separation, strong interactions or changes in flow
-	regime.
+	regime. They may also require substantial computational resources,
+	particularly due to mesh resolution requirements and the solution of
+	transport equations associated with turbulence models.
 	
 	Physics-informed machine learning (PIML), including physics-informed
 	neural networks (PINNs), offers opportunities to combine simulation
 	or experimental data with physical constraints derived from governing
-	equations. Hybrid approaches combining existing physical models with
-	learned corrections may improve the prediction of turbulent and
-	near-wall flows while controlling computational cost.
+	equations. Combining physics-informed machine learning with RANS
+	models constitutes an innovative approach aimed at reducing the
+	computational cost of CFD simulations while maintaining accuracy
+	comparable to conventional approaches, as well as their physical
+	consistency and robustness.
+	
+	The proposed methodology follows a progressive approach, ranging
+	from combining existing physical models with learned corrections to
+	fully replacing selected turbulence or near-wall modelling components
+	with physics-informed machine learning models.
+	
+	Where high-fidelity reference data are available, improvements in
+	the accuracy of existing models may also be investigated.
 	
 	\section{Research question}
 	
@@ -77,10 +89,13 @@
 		Compare PINN, PIML and hybrid approaches combining physical solvers
 		with data-driven models.
 		
-		\item \textbf{Develop hybrid models.}
+		\item \textbf{Develop hybrid and replacement models.}
 		Explore learned corrections to existing turbulence closures,
 		improvements to wall laws, and the prediction of near-wall
 		quantities such as wall shear stress and skin-friction coefficient.
+		Progressively investigate the possibility of replacing selected
+		turbulence or near-wall modelling components with physics-informed
+		machine learning models.
 		
 		\item \textbf{Embed physical constraints.}
 		Investigate the use of invariance, equivariance, realizability,
@@ -90,6 +105,8 @@
 		Compare the proposed approaches with conventional CFD methods in
 		terms of accuracy, robustness, generalization capability and
 		computational cost.
+		Prioritize assessing potential computational time savings at
+		comparable accuracy.
 	\end{enumerate}
 	
 	\section{Proposed methodology}
@@ -102,16 +119,27 @@
 	also be investigated, distinguishing wall-resolved approaches from
 	wall functions.
 	
+	This preliminary step will rely primarily on the existing scientific
+	literature to rapidly identify the models and near-wall treatments
+	relevant to the subsequent work.
+	
 	Relevant quantities may include velocity profiles, Reynolds
 	stresses, turbulent viscosity, wall shear stress $\tau_w$ and
 	skin-friction coefficient $C_f$.
 	
-	\subsection{Identification of modelling errors}
+	\subsection{Identification of modelling errors and computational costs}
 	
 	Differences between numerical predictions and reference data
 	(experimental measurements, DNS or LES) will be characterized.
 	Particular attention will be paid to mesh sensitivity, near-wall
 	treatment, pressure gradients and flow separation.
+	
+	The computational cost associated with the different approaches will
+	also be characterized to identify ways of reducing simulation time
+	at comparable accuracy.
+	
+	These analyses will establish reference simulations for the subsequent
+	evaluation of the developed models.
 	
 	\subsection{Development of hybrid models}
 	
