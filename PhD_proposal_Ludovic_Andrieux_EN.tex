@@ -12,9 +12,9 @@
 \setlist[itemize]{leftmargin=1.5em}
 \setlist[enumerate]{leftmargin=1.8em}
 
-\title{\textbf{Development of Physics-Informed Machine Learning Models for Turbulence and Near-Wall Modelling to Accelerate CFD Simulations}}
-
-	\author{Preliminary PhD Research Proposal}
+\title{\textbf{Development of Physics-Informed Hybrid Turbulence and
+		Near-Wall Modelling Approaches for CFD Simulations}}
+\author{Preliminary PhD Research Proposal}
 \date{}
 
 \begin{document}
@@ -35,8 +35,31 @@
 	representation strongly depends on the turbulence model, the
 	near-wall treatment and the mesh resolution.
 	
-	Conventional eddy-viscosity models and wall treatments have physical limitations and may require substantial computational resources. Combining physics-informed machine learning (PIML) with RANS models offers an innovative approach to these challenges. The primary objective is to reduce computational cost at comparable accuracy without degrading robustness or physical consistency. The approach will progress from hybrid corrections to replacement of selected closure or wall-treatment components. RANS data will be a primary source for acceleration, but learned models may inherit their biases. Improved physical fidelity will be investigated where independent DNS, LES or experimental data are available.
-
+	Conventional approaches include eddy-viscosity models, wall-resolved
+	strategies and wall functions. These methods may exhibit limitations
+	in complex configurations, particularly in the presence of pressure
+	gradients, flow separation, strong interactions or changes in flow
+	regime. They may also require substantial computational resources,
+	particularly due to mesh resolution requirements and the solution of
+	transport equations associated with turbulence models.
+	
+	Physics-informed machine learning (PIML), including physics-informed
+	neural networks (PINNs), offers opportunities to combine simulation
+	or experimental data with physical constraints derived from governing
+	equations. Combining physics-informed machine learning with RANS
+	models constitutes an innovative approach aimed at reducing the
+	computational cost of CFD simulations while maintaining accuracy
+	comparable to conventional approaches, as well as their physical
+	consistency and robustness.
+	
+	The proposed methodology follows a progressive approach, ranging
+	from combining existing physical models with learned corrections to
+	fully replacing selected turbulence or near-wall modelling components
+	with physics-informed machine learning models.
+	
+	Where high-fidelity reference data are available, improvements in
+	the accuracy of existing models may also be investigated.
+	
 	\section{Research question}
 	
 	The general research question is:
@@ -47,8 +70,6 @@
 		consistency, robustness and manageable computational cost?
 	\end{quote}
 	
-	The primary industrial objective is lower computational cost at accuracy comparable to conventional RANS simulations. Improved physical fidelity is a complementary objective.
-
 	This question will be refined according to the industrial application
 	selected for the project. Potential directions include improving a
 	turbulence closure, a wall treatment, the prediction of near-wall
@@ -68,7 +89,7 @@
 		Compare PINN, PIML and hybrid approaches combining physical solvers
 		with data-driven models.
 		
-		\item \textbf{Develop hybrid and surrogate models.}
+		\item \textbf{Develop hybrid models.}
 		Explore learned corrections to existing turbulence closures,
 		improvements to wall laws, and the prediction of near-wall
 		quantities such as wall shear stress and skin-friction coefficient.
@@ -97,25 +118,40 @@
 	stresses, turbulent viscosity, wall shear stress $\tau_w$ and
 	skin-friction coefficient $C_f$.
 	
-	\subsection{Identification of errors and costs}
-
-	Focused preliminary studies will identify learning targets and reference cases. Discrepancies against RANS baselines and, where available, DNS, LES or experimental data will be characterized separately. Profiling transport equations, mesh requirements, wall treatments and convergence will identify potential acceleration mechanisms.
-
-	\subsection{Progressive development of hybrid and surrogate models}
-
-	\begin{enumerate}
-	\item Learned corrections to existing closures and wall laws, for example $\nu_t^{\mathrm{hyb}}=\nu_t^{\mathrm{RANS}}+\Delta\nu_t^{\mathrm{ML}}$.
-	\item Direct prediction of dynamic turbulent viscosity $\mu_t=\rho\nu_t$, Reynolds stresses or wall quantities to assess whether transport equations or mesh requirements can be reduced.
-	\item Complete replacement of selected closure or wall-treatment components by learned models, retaining the conservation equations of the CFD solver.
-	\item Investigation of advanced methods, including PINNs and neural operators, and their coupling with the CFD solver.
-	\end{enumerate}
-	Each stage will undergo a priori assessment and a posteriori validation when coupling is available. Acceleration will not be assumed.
-
+	\subsection{Identification of modelling errors}
+	
+	Differences between numerical predictions and reference data
+	(experimental measurements, DNS or LES) will be characterized.
+	Particular attention will be paid to mesh sensitivity, near-wall
+	treatment, pressure gradients and flow separation.
+	
+	\subsection{Development of hybrid models}
+	
+	Depending on the selected physical problem, several strategies may
+	be considered:
+	
+	\begin{itemize}
+		\item learned corrections to an existing turbulence closure;
+		\item machine-learning-based wall laws or corrections to
+		near-wall treatments;
+		\item prediction of near-wall quantities from available data;
+		\item coupling of a CFD solver with a machine learning model.
+	\end{itemize}
+	
+	An illustrative correction to turbulent viscosity could be written as:
+	\[
+	\nu_t^{\mathrm{hyb}} =
+	\nu_t^{\mathrm{RANS}} + \Delta\nu_t^{\mathrm{ML}}.
+	\]
+	Similarly, a learned wall treatment could estimate a wall quantity
+	from locally available flow variables. These expressions illustrate
+	possible strategies and do not prescribe the final model.
+	
 	\subsection{Integration of physical knowledge}
 	
 	Depending on the problem, the learning framework will incorporate
 	governing equations, boundary conditions and relevant physical
-	properties such as invariance, equivariance, realizability, positivity and conservation. These properties support robustness, which must be tested. Constraints may be embedded in the loss function, the
+	properties. Constraints may be embedded in the loss function, the
 	network architecture or the formulation of the hybrid model itself.
 	
 	Specific attention will be given to near-wall challenges, including
@@ -130,10 +166,6 @@
 	channel flow, backward-facing step and periodic hills may be used
 	before moving to the industrial application.
 	
-	Cases will be selected progressively: channel flow and flat plate, backward-facing step, cylinder, sphere and periodic hills, NACA 0012 and RAE airfoils, DLR-F6 and ONERA M6 configurations, followed by nozzles and industrial cases, potentially flight cases. The \href{https://www.nasa.gov/nasa-turbulence-modeling-resource/}{NASA Turbulence Modeling Resource} and \href{https://www.grc.nasa.gov/WWW/wind/valid/archive.html}{NASA CFD Validation Archive} will guide selection. Not all cases are mandatory.
-
-	The speedup $S=T_{\mathrm{RANS}}/T_{\mathrm{ML}}$ will be measured at comparable accuracy, hardware and convergence criteria, including inference and separately accounting for data generation and training costs.
-
 	Validation may consider:
 	\begin{itemize}
 		\item velocity profiles and turbulence quantities;
@@ -156,7 +188,7 @@
 		turbulence closures and near-wall treatments;
 		\item hybrid models combining physical knowledge and
 		data-driven learning;
-		\item a targeted reduction in computational cost at comparable accuracy and, where data permit, improved prediction of relevant near-wall and/or turbulence
+		\item improved prediction of relevant near-wall and/or turbulence
 		quantities;
 		\item a validation methodology assessing accuracy, robustness and
 		computational cost;
@@ -170,11 +202,9 @@
 	constraints will determine the relative importance of the different
 	research directions.
 	
-	The central objective will remain the acceleration of CFD simulations at comparable accuracy
+	The central objective will remain the improvement of CFD modelling
 	through physics-informed hybrid approaches. Turbulence closure and
 	near-wall modelling are complementary research directions, whose
 	relative importance may evolve according to the selected application.
 	
-	Extension to thermal wall laws will be considered from the model design stage, particularly for wall heat flux and turbulent heat transport where thermal effects are significant.
-
 \end{document}
