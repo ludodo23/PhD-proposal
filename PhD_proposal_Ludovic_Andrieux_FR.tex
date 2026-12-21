@@ -224,16 +224,39 @@
 	
 	Les approches développées seront évaluées sur des cas de référence
 	adaptés au problème étudié. Des configurations académiques telles que
-	le canal turbulent, la marche descendante (\emph{backward-facing
+	le canal turbulent, la plaque plane, la marche descendante
+	(\emph{backward-facing
 		step}) ou les \emph{periodic hills} pourront être considérées avant
 	l'application industrielle.
+	
+	La validation pourra ensuite être étendue à des configurations
+	plus complexes, telles que les écoulements autour de cylindres
+	ou de sphères, les profils NACA 0012 et RAE 2822, ainsi que les
+	configurations tridimensionnelles DLR-F6 et ONERA M6.
+	
+	Le choix des cas de référence pourra notamment s'appuyer sur
+	les bases de vérification et de validation du
+	\emph{Turbulence Modeling Resource}
+	(\url{https://tmbwg.github.io/turbmodels/})
+	et de la \emph{NPARC Alliance}
+	(\url{https://www.grc.nasa.gov/www/wind/valid/archive.html}).
+	
+	L'évaluation distinguera la validation \emph{a priori} des
+	prédictions des modèles appris sur des données de référence
+	non utilisées pour l'apprentissage et la validation
+	\emph{a posteriori} de leur comportement après intégration
+	dans un solveur CFD.
 	
 	La validation pourra s'appuyer sur :
 	\begin{itemize}
 		\item les profils de vitesse et les grandeurs turbulentes ;
 		\item les contraintes pariétales et coefficients de frottement ;
 		\item la position du décollement et du recollement ;
+		\item les distributions de pression et les coefficients
+		aérodynamiques, selon les configurations étudiées ;
 		\item la sensibilité au maillage et au traitement pariétal ;
+		\item la convergence numérique et la stabilité du couplage
+		entre le solveur CFD et le modèle appris ;
 		\item la robustesse et la généralisation à d'autres conditions ;
 		\item le coût de calcul et la facilité d'intégration dans un solveur.
 	\end{itemize}
@@ -241,6 +264,17 @@
 	Le gain éventuel en coût de maillage ou de calcul devra être évalué
 	par comparaison avec des simulations conventionnelles correctement
 	maillées et paramétrées.
+	Cette comparaison sera réalisée à niveau de précision comparable,
+	dans des conditions matérielles et numériques maîtrisées.
+	Le coût de génération des données et d'apprentissage des modèles
+	sera distingué du coût de leur utilisation en simulation.
+	
+	Après validation sur les configurations académiques, les modèles
+	pourront être évalués sur des cas représentatifs des applications
+	industrielles, notamment des écoulements en tuyères pour les
+	applications lanceurs. Des cas de validation issus des bases
+	internes de l'entreprise pourront être exploités selon leur
+	disponibilité, avant une éventuelle application à des cas de vol.
 	
 	\section{Résultats attendus}
 	
