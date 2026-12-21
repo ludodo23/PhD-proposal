@@ -169,6 +169,10 @@
 		traitement pariétal ;
 		\item prédiction de grandeurs pariétales à partir de données
 		disponibles ;
+		\item prédiction directe de la viscosité turbulente ou d'autres
+		grandeurs intervenant dans les fermetures turbulentes ;
+		\item substitution de certaines briques de modélisation turbulente
+		ou pariétale par des modèles d'apprentissage automatique ;
 		\item couplage d'un solveur CFD avec un modèle d'apprentissage
 		automatique.
 	\end{itemize}
@@ -179,10 +183,25 @@
 	\nu_t^{\mathrm{hyb}} =
 	\nu_t^{\mathrm{RANS}} + \Delta\nu_t^{\mathrm{ML}}.
 	\]
+	Dans une approche de prédiction directe, la viscosité turbulente
+	pourrait également être estimée à partir de variables
+	caractéristiques de l'écoulement :
+	\[
+	\nu_t^{\mathrm{ML}} = f_\theta(\mathbf{x}).
+	\]
+	où $\mathbf{x}$ représente les variables d'entrée du modèle
+	et $\theta$ ses paramètres appris.
 	De même, une loi de paroi apprise pourrait estimer une grandeur
 	pariétale à partir des variables locales disponibles. Ces expressions
 	sont des exemples de stratégies possibles et ne préjugent pas du
 	choix final de la méthode.
+	
+	Les premières étapes privilégieront les corrections de modèles
+	existants et la prédiction de grandeurs turbulentes ou pariétales
+	à partir de données disponibles. Les approches intégrant plus
+	directement les équations physiques, notamment les PINN, ainsi
+	que le couplage des modèles appris avec un solveur CFD, seront
+	ensuite approfondis en fonction des résultats obtenus.
 	
 	\subsection{Intégration des connaissances physiques}
 	
