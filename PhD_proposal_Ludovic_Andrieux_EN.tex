@@ -200,15 +200,34 @@
 	
 	The proposed approaches will be evaluated on benchmark cases suited
 	to the selected problem. Academic configurations such as turbulent
-	channel flow, backward-facing step and periodic hills may be used
+	channel flow, flat plate, backward-facing step and periodic hills may be used
 	before moving to the industrial application.
+	
+	Validation may subsequently be extended to more complex configurations,
+	such as flows around cylinders or spheres, the NACA 0012 and RAE 2822
+	airfoils, and the three-dimensional DLR-F6 and ONERA M6 configurations.
+	
+	Benchmark selection may draw in particular on the verification and
+	validation resources of the \emph{Turbulence Modeling Resource}
+	(\url{https://tmbwg.github.io/turbmodels/})
+	and the \emph{NPARC Alliance}
+	(\url{https://www.grc.nasa.gov/www/wind/valid/archive.html}).
+	
+	The evaluation will distinguish \emph{a priori} validation of learned
+	model predictions against reference data not used for training from
+	\emph{a posteriori} validation of their behaviour after integration
+	into a CFD solver.
 	
 	Validation may consider:
 	\begin{itemize}
 		\item velocity profiles and turbulence quantities;
 		\item wall shear stress and skin-friction coefficient;
 		\item separation and reattachment locations;
+		\item pressure distributions and aerodynamic coefficients, depending
+		on the configurations studied;
 		\item mesh and near-wall treatment sensitivity;
+		\item numerical convergence and stability of the coupling between
+		the CFD solver and the learned model;
 		\item robustness and generalization to different conditions;
 		\item computational cost and integration into a CFD solver.
 	\end{itemize}
@@ -216,6 +235,16 @@
 	Any potential reduction in mesh or computational cost will be
 	assessed against conventional simulations using appropriately
 	resolved meshes and properly configured models.
+	This comparison will be performed at comparable accuracy under
+	controlled hardware and numerical conditions.
+	The cost of data generation and model training will be distinguished
+	from the cost of using the models in simulations.
+	
+	Following validation on academic configurations, the models may be
+	evaluated on cases representative of industrial applications, notably
+	nozzle flows for launch vehicle applications. Validation cases from
+	the company's internal databases may be used subject to availability,
+	before possible application to flight cases.
 	
 	\section{Expected outcomes}
 	
