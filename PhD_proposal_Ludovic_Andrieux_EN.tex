@@ -151,6 +151,10 @@
 		\item machine-learning-based wall laws or corrections to
 		near-wall treatments;
 		\item prediction of near-wall quantities from available data;
+		\item direct prediction of turbulent viscosity or other quantities
+		involved in turbulence closures;
+		\item replacement of selected turbulence or near-wall modelling
+		components with machine learning models;
 		\item coupling of a CFD solver with a machine learning model.
 	\end{itemize}
 	
@@ -159,9 +163,23 @@
 	\nu_t^{\mathrm{hyb}} =
 	\nu_t^{\mathrm{RANS}} + \Delta\nu_t^{\mathrm{ML}}.
 	\]
+	In a direct prediction approach, turbulent viscosity could also be
+	estimated from characteristic flow variables:
+	\[
+	\nu_t^{\mathrm{ML}} = f_\theta(\mathbf{x}).
+	\]
+	where $\mathbf{x}$ represents the model input variables and
+	$\theta$ its learned parameters.
 	Similarly, a learned wall treatment could estimate a wall quantity
 	from locally available flow variables. These expressions illustrate
 	possible strategies and do not prescribe the final model.
+	
+	The initial stages will prioritize corrections to existing models
+	and prediction of turbulence or near-wall quantities from available
+	data. Approaches incorporating the physical equations more directly,
+	particularly PINNs, as well as coupling learned models with a CFD
+	solver, will subsequently be explored in greater depth depending on
+	the results obtained.
 	
 	\subsection{Integration of physical knowledge}
 	
