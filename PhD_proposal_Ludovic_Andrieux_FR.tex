@@ -44,17 +44,31 @@
 	(\emph{wall-resolved}) ou des lois de paroi (\emph{wall functions}).
 	Ces méthodes présentent des limites dans certaines configurations,
 	notamment en présence de gradients de pression, de décollements,
-	d'interactions complexes ou de changements de régime.
+	d'interactions complexes ou de changements de régime. Elles peuvent
+	également nécessiter des ressources numériques importantes, notamment
+	en raison des exigences de résolution du maillage et de la résolution
+	des équations de transport associées aux modèles de turbulence.
 	
 	Les méthodes d'apprentissage automatique informées par la physique
 	(\emph{Physics-Informed Machine Learning}, PIML), parmi lesquelles les
 	réseaux de neurones informés par la physique (PINN), offrent des
 	perspectives pour exploiter conjointement des données de simulation ou
 	expérimentales et les contraintes issues des équations physiques.
-	L'association de modèles physiques existants et de corrections
-	apprises pourrait permettre d'améliorer la prédiction des écoulements
-	turbulents et des phénomènes pariétaux, tout en maîtrisant le coût de
-	calcul.
+	La combinaison de l'apprentissage automatique informé par la physique
+	avec les modèles RANS constitue une approche innovante visant à
+	réduire le coût de calcul des simulations CFD, tout en conservant
+	une précision comparable aux approches conventionnelles, ainsi que
+	leur cohérence physique et leur robustesse.
+	
+	La démarche envisagée repose sur une approche progressive, allant de
+	l'association de modèles physiques existants et de corrections apprises
+	jusqu'à la substitution complète de certaines briques de modélisation
+	turbulente ou pariétale par des modèles d'apprentissage automatique
+	informés par la physique.
+	
+	Lorsque des données de référence de haute fidélité sont disponibles,
+	une amélioration de la précision des modèles existants pourra
+	également être envisagée.
 	
 	\section{Problématique}
 	
@@ -89,21 +103,26 @@
 		Comparer les approches PINN, PIML et les modèles hybrides combinant
 		solveurs physiques et apprentissage à partir de données.
 		
-		\item \textbf{Développer des modèles hybrides.}
+		\item \textbf{Développer des modèles hybrides et de substitution.}
 		Explorer l'apprentissage de corrections de fermetures turbulentes,
 		l'amélioration de lois de paroi ou la prédiction de grandeurs
 		pariétales telles que la contrainte de frottement et le coefficient
 		de frottement.
+		Étudier progressivement la possibilité de substituer certaines
+		briques de modélisation turbulente ou pariétale par des modèles
+		d'apprentissage automatique informés par la physique.
 		
 		\item \textbf{Intégrer des contraintes physiques.}
 		Étudier l'intégration de propriétés telles que l'invariance,
-		l'équivari ance, la réalisabilité, la positivité, la conservation et
+		l'équivariance, la réalisabilité, la positivité, la conservation et
 		le respect des conditions aux limites.
 		
 		\item \textbf{Évaluer les performances et la généralisation.}
 		Comparer les modèles proposés aux approches CFD conventionnelles,
 		en considérant la précision, la robustesse, la capacité de
 		généralisation et le coût de calcul.
+		Évaluer en priorité les gains de temps de calcul pouvant être
+		obtenus à niveau de précision comparable.
 	\end{enumerate}
 	
 	\section{Démarche méthodologique envisagée}
@@ -116,16 +135,28 @@
 	associés seront analysés, en distinguant les approches intégrées
 	jusqu'à la paroi et les fonctions de paroi.
 	
+	Cette étape préliminaire s'appuiera principalement sur la
+	littérature scientifique existante afin d'identifier rapidement
+	les modèles et traitements pariétaux pertinents pour la suite
+	des travaux.
+	
 	Les grandeurs d'intérêt pourront inclure les profils de vitesse, les
 	contraintes de Reynolds, la viscosité turbulente, la contrainte
 	pariétale $\tau_w$ et le coefficient de frottement $C_f$.
 	
-	\subsection{Identification des sources d'erreur}
+	\subsection{Identification des sources d'erreur et des coûts de calcul}
 	
 	Les écarts entre les simulations et les données de référence
 	(expérimentales, DNS ou LES) seront caractérisés. Une attention
 	particulière sera portée à la sensibilité au maillage, au traitement
 	pariétal, aux gradients de pression et aux phénomènes de séparation.
+	
+	Le coût de calcul associé aux différentes approches sera également
+	caractérisé afin d'identifier les leviers de réduction du temps de
+	simulation à précision comparable.
+	
+	Ces analyses permettront d'établir des simulations de référence
+	pour l'évaluation ultérieure des modèles développés.
 	
 	\subsection{Développement de modèles hybrides}
 	
@@ -138,6 +169,10 @@
 		traitement pariétal ;
 		\item prédiction de grandeurs pariétales à partir de données
 		disponibles ;
+		\item prédiction directe de la viscosité turbulente ou d'autres
+		grandeurs intervenant dans les fermetures turbulentes ;
+		\item substitution de certaines briques de modélisation turbulente
+		ou pariétale par des modèles d'apprentissage automatique ;
 		\item couplage d'un solveur CFD avec un modèle d'apprentissage
 		automatique.
 	\end{itemize}
@@ -148,18 +183,37 @@
 	\nu_t^{\mathrm{hyb}} =
 	\nu_t^{\mathrm{RANS}} + \Delta\nu_t^{\mathrm{ML}}.
 	\]
+	Dans une approche de prédiction directe, la viscosité turbulente
+	pourrait également être estimée à partir de variables
+	caractéristiques de l'écoulement :
+	\[
+	\nu_t^{\mathrm{ML}} = f_\theta(\mathbf{x}).
+	\]
+	où $\mathbf{x}$ représente les variables d'entrée du modèle
+	et $\theta$ ses paramètres appris.
 	De même, une loi de paroi apprise pourrait estimer une grandeur
 	pariétale à partir des variables locales disponibles. Ces expressions
 	sont des exemples de stratégies possibles et ne préjugent pas du
 	choix final de la méthode.
 	
+	Les premières étapes privilégieront les corrections de modèles
+	existants et la prédiction de grandeurs turbulentes ou pariétales
+	à partir de données disponibles. Les approches intégrant plus
+	directement les équations physiques, notamment les PINN, ainsi
+	que le couplage des modèles appris avec un solveur CFD, seront
+	ensuite approfondis en fonction des résultats obtenus.
+	
 	\subsection{Intégration des connaissances physiques}
 	
 	Les modèles d'apprentissage seront conçus en intégrant, selon les
 	besoins, les équations gouvernantes, les conditions aux limites et des
-	propriétés physiques pertinentes. Les contraintes pourront être
+	propriétés physiques pertinentes telles que l'invariance,
+	l'équivariance, la réalisabilité, la positivité et la conservation.
+	Les contraintes pourront être
 	introduites dans la fonction de perte, dans l'architecture du réseau
 	ou dans la formulation même du modèle hybride.
+	Ces éléments contribueront à renforcer la cohérence physique et la
+	robustesse des modèles proposés.
 	
 	Une attention spécifique sera portée aux difficultés des régions
 	proches des parois : gradients élevés, échelles caractéristiques
@@ -170,16 +224,39 @@
 	
 	Les approches développées seront évaluées sur des cas de référence
 	adaptés au problème étudié. Des configurations académiques telles que
-	le canal turbulent, la marche descendante (\emph{backward-facing
+	le canal turbulent, la plaque plane, la marche descendante
+	(\emph{backward-facing
 		step}) ou les \emph{periodic hills} pourront être considérées avant
 	l'application industrielle.
+	
+	La validation pourra ensuite être étendue à des configurations
+	plus complexes, telles que les écoulements autour de cylindres
+	ou de sphères, les profils NACA 0012 et RAE 2822, ainsi que les
+	configurations tridimensionnelles DLR-F6 et ONERA M6.
+	
+	Le choix des cas de référence pourra notamment s'appuyer sur
+	les bases de vérification et de validation du
+	\emph{Turbulence Modeling Resource}
+	(\url{https://tmbwg.github.io/turbmodels/})
+	et de la \emph{NPARC Alliance}
+	(\url{https://www.grc.nasa.gov/www/wind/valid/archive.html}).
+	
+	L'évaluation distinguera la validation \emph{a priori} des
+	prédictions des modèles appris sur des données de référence
+	non utilisées pour l'apprentissage et la validation
+	\emph{a posteriori} de leur comportement après intégration
+	dans un solveur CFD.
 	
 	La validation pourra s'appuyer sur :
 	\begin{itemize}
 		\item les profils de vitesse et les grandeurs turbulentes ;
 		\item les contraintes pariétales et coefficients de frottement ;
 		\item la position du décollement et du recollement ;
+		\item les distributions de pression et les coefficients
+		aérodynamiques, selon les configurations étudiées ;
 		\item la sensibilité au maillage et au traitement pariétal ;
+		\item la convergence numérique et la stabilité du couplage
+		entre le solveur CFD et le modèle appris ;
 		\item la robustesse et la généralisation à d'autres conditions ;
 		\item le coût de calcul et la facilité d'intégration dans un solveur.
 	\end{itemize}
@@ -187,6 +264,17 @@
 	Le gain éventuel en coût de maillage ou de calcul devra être évalué
 	par comparaison avec des simulations conventionnelles correctement
 	maillées et paramétrées.
+	Cette comparaison sera réalisée à niveau de précision comparable,
+	dans des conditions matérielles et numériques maîtrisées.
+	Le coût de génération des données et d'apprentissage des modèles
+	sera distingué du coût de leur utilisation en simulation.
+	
+	Après validation sur les configurations académiques, les modèles
+	pourront être évalués sur des cas représentatifs des applications
+	industrielles, notamment des écoulements en tuyères pour les
+	applications lanceurs. Des cas de validation issus des bases
+	internes de l'entreprise pourront être exploités selon leur
+	disponibilité, avant une éventuelle application à des cas de vol.
 	
 	\section{Résultats attendus}
 	
@@ -196,8 +284,13 @@
 		turbulentes et des traitements pariétaux classiques ;
 		\item des modèles hybrides combinant connaissances physiques et
 		apprentissage à partir de données ;
-		\item une amélioration de la prédiction de grandeurs d'intérêt
-		pariétales et/ou turbulentes ;
+		\item des modèles d'apprentissage permettant de substituer
+		certaines briques de modélisation turbulente ou pariétale ;
+		\item une réduction du coût de calcul à niveau de précision
+		comparable pour les grandeurs d'intérêt pariétales et/ou
+		turbulentes ;
+		\item une amélioration éventuelle de la précision des prédictions,
+		selon la nature et la qualité des données disponibles ;
 		\item une méthodologie de validation permettant d'évaluer la
 		précision, la robustesse et le coût des approches proposées ;
 		\item une démonstration sur un cas d'application industriel.
@@ -209,10 +302,18 @@
 	Le choix du cas industriel, des données disponibles et des contraintes
 	de calcul permettra de hiérarchiser les axes scientifiques.
 	
-	Le cœur du travail restera l'amélioration de la modélisation CFD par
-	des approches hybrides informées par la physique. La fermeture
+	Le cœur du travail restera l'amélioration de la précision et/ou de
+	l'efficacité numérique des simulations CFD par des approches
+	d'apprentissage automatique informées par la physique. La fermeture
 	turbulente et la modélisation pariétale constituent deux axes
 	complémentaires, dont l'importance relative pourra évoluer selon le
 	cas d'application.
+	
+	Une extension des modèles développés aux lois de paroi thermiques
+	pourra également être envisagée. Cette extension pourrait améliorer
+	la prédiction des grandeurs d'intérêt pariétales et turbulentes,
+	notamment dans les configurations où les effets thermiques sont
+	significatifs. Cette possibilité sera prise en compte dès la
+	conception des modèles.
 	
 \end{document}
